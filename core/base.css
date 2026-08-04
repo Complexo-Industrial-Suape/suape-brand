@@ -1,0 +1,135 @@
+/* ==========================================================================
+   SUAPE — Base
+   --------------------------------------------------------------------------
+   Reset enxuto + tipografia institucional aplicada aos elementos nativos.
+   Importe depois de tokens.css e fontes.css.
+
+   Este arquivo é opcional: projetos que já têm reset próprio (Tailwind
+   preflight, normalize.css) podem pular direto para componentes.css.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--suape-fundo);
+  color: var(--suape-texto);
+  font-family: var(--suape-fonte);
+  font-size: var(--suape-texto-base);
+  font-weight: var(--suape-peso-normal);
+  line-height: var(--suape-entrelinha);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 var(--suape-esp-3);
+  font-weight: var(--suape-peso-forte);
+  line-height: var(--suape-entrelinha-apertada);
+  letter-spacing: var(--suape-rastreio-titulo);
+  color: var(--suape-texto);
+}
+
+h1 { font-size: var(--suape-texto-3xl); }
+h2 { font-size: var(--suape-texto-2xl); }
+h3 { font-size: var(--suape-texto-xl); }
+h4 { font-size: var(--suape-texto-lg); }
+h5, h6 { font-size: var(--suape-texto-base); }
+
+p {
+  margin: 0 0 var(--suape-esp-4);
+}
+
+a {
+  color: var(--suape-azul);
+  text-decoration-color: color-mix(in srgb, var(--suape-azul) 40%, transparent);
+  text-underline-offset: 0.2em;
+  transition: color var(--suape-duracao-rapida) var(--suape-curva);
+}
+
+a:hover {
+  color: var(--suape-azul-escuro);
+  text-decoration-color: currentColor;
+}
+
+small {
+  font-size: var(--suape-texto-sm);
+  color: var(--suape-texto-suave);
+}
+
+code, kbd, pre, samp {
+  font-family: var(--suape-fonte-mono);
+  font-size: 0.9em;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--suape-borda);
+  margin: var(--suape-esp-6) 0;
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Foco visível e consistente em toda a interface — requisito de acessibilidade.
+   :focus-visible não dispara em clique de mouse, só em teclado. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--suape-azul);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Utilitários mínimos da marca
+   -------------------------------------------------------------------------- */
+
+/* Rótulo institucional: caixa alta espaçada, como no manual */
+.suape-rotulo {
+  font-size: var(--suape-texto-xs);
+  font-weight: var(--suape-peso-forte);
+  letter-spacing: var(--suape-rastreio-rotulo);
+  text-transform: uppercase;
+  color: var(--suape-texto-suave);
+}
+
+/* Filete de assinatura azul → amarelo, usado sob títulos de seção */
+.suape-filete {
+  width: 60px;
+  height: 3px;
+  border-radius: var(--suape-raio-total);
+  background: linear-gradient(90deg, var(--suape-azul), var(--suape-amarelo));
+}
+
+/* Esconde visualmente mantendo para leitores de tela */
+.suape-apenas-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Respeito a prefers-reduced-motion
+   Vale para toda a interface. A splash screen tem tratamento próprio, mais
+   específico, no arquivo do componente.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

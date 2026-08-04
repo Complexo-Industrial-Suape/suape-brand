@@ -1,0 +1,56 @@
+{
+  "name": "@suape/marca",
+  "version": "1.0.0",
+  "description": "Identidade visual da Coordenadoria de Inovação de Suape: splash screen animada, tokens de design e componentes de interface.",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Complexo-Industrial-Suape/suape-brand.git"
+  },
+  "main": "react/index.ts",
+  "types": "react/index.ts",
+  "exports": {
+    ".": "./react/index.ts",
+    "./core/animacao": "./core/animacao.js",
+    "./core/som": "./core/som.js",
+    "./core/logo-data": "./core/logo-data.js",
+    "./vanilla": "./vanilla/suape-splash.js",
+    "./css/tokens": "./core/tokens.css",
+    "./css/fontes": "./core/fontes.css",
+    "./css/base": "./core/base.css",
+    "./css/componentes": "./core/componentes.css",
+    "./css/splash": "./core/splash.css"
+  },
+  "scripts": {
+    "gerar-assets": "python scripts/gerar-assets.py",
+    "testar": "node scripts/testar-animacao.mjs && node scripts/testar-vanilla.mjs && npm run testar:componentes",
+    "testar:componentes": "esbuild scripts/testar-componentes.tsx --bundle --platform=node --format=cjs --jsx=automatic --loader:.css=empty --outfile=.teste.cjs && node .teste.cjs"
+  },
+  "keywords": [
+    "suape",
+    "inovacao",
+    "identidade-visual",
+    "design-system",
+    "splash-screen",
+    "gsap"
+  ],
+  "author": "Coordenadoria de Inovação de Suape",
+  "license": "UNLICENSED",
+  "peerDependencies": {
+    "gsap": "^3.12.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "react-dom": { "optional": true }
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "gsap": "^3.12.0",
+    "jsdom": "^26.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

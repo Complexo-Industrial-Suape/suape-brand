@@ -1,0 +1,459 @@
+/* ==========================================================================
+   SUAPE — Componentes de interface
+   --------------------------------------------------------------------------
+   CSS puro, sem dependência de framework. Os componentes React em ../react/
+   são invólucros finos sobre estas mesmas classes — o que você vê aqui é o
+   que renderiza lá. Projetos em HTML ou PHP usam as classes diretamente.
+
+   Importe depois de tokens.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   Botão
+   ========================================================================== */
+
+.suape-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--suape-esp-2);
+  padding: var(--suape-esp-3) var(--suape-esp-5);
+  border: 1px solid transparent;
+  border-radius: var(--suape-raio);
+  font-family: var(--suape-fonte);
+  font-size: var(--suape-texto-sm);
+  font-weight: var(--suape-peso-forte);
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--suape-duracao-rapida) var(--suape-curva),
+    border-color var(--suape-duracao-rapida) var(--suape-curva),
+    color var(--suape-duracao-rapida) var(--suape-curva),
+    box-shadow var(--suape-duracao-rapida) var(--suape-curva);
+}
+
+.suape-btn:disabled,
+.suape-btn[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* --- Variantes -------------------------------------------------------- */
+
+.suape-btn--primario {
+  background-color: var(--suape-azul);
+  color: #ffffff;
+}
+.suape-btn--primario:hover:not(:disabled) {
+  background-color: var(--suape-azul-escuro);
+}
+
+.suape-btn--destaque {
+  background-color: var(--suape-amarelo);
+  /* Texto escuro: amarelo com branco não passa em contraste AA */
+  color: #1f1400;
+}
+.suape-btn--destaque:hover:not(:disabled) {
+  background-color: var(--suape-amarelo-escuro);
+}
+
+.suape-btn--contorno {
+  background-color: transparent;
+  border-color: var(--suape-azul);
+  color: var(--suape-azul);
+}
+.suape-btn--contorno:hover:not(:disabled) {
+  background-color: var(--suape-azul-50);
+}
+
+.suape-btn--sutil {
+  background-color: transparent;
+  color: var(--suape-texto-suave);
+}
+.suape-btn--sutil:hover:not(:disabled) {
+  background-color: var(--suape-superficie-alt);
+  color: var(--suape-texto);
+}
+
+.suape-btn--perigo {
+  background-color: var(--suape-erro);
+  color: #ffffff;
+}
+.suape-btn--perigo:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+/* --- Tamanhos ---------------------------------------------------------- */
+
+.suape-btn--pequeno {
+  padding: var(--suape-esp-2) var(--suape-esp-3);
+  font-size: var(--suape-texto-xs);
+}
+
+.suape-btn--grande {
+  padding: var(--suape-esp-4) var(--suape-esp-6);
+  font-size: var(--suape-texto-base);
+}
+
+.suape-btn--bloco {
+  display: flex;
+  width: 100%;
+}
+
+/* ==========================================================================
+   Cartão
+   ========================================================================== */
+
+.suape-cartao {
+  background-color: var(--suape-superficie);
+  border: 1px solid var(--suape-borda);
+  border-radius: var(--suape-raio-lg);
+  box-shadow: var(--suape-sombra-sm);
+  overflow: hidden;
+}
+
+.suape-cartao--elevado {
+  box-shadow: var(--suape-sombra);
+  border-color: transparent;
+}
+
+/* Fio institucional no topo do cartão — usar com moderação, em destaques */
+.suape-cartao--assinado {
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--suape-azul), var(--suape-amarelo)) 1;
+}
+
+.suape-cartao__cabecalho {
+  padding: var(--suape-esp-5) var(--suape-esp-5) var(--suape-esp-3);
+  border-bottom: 1px solid var(--suape-borda);
+}
+
+.suape-cartao__titulo {
+  margin: 0;
+  font-size: var(--suape-texto-lg);
+  font-weight: var(--suape-peso-forte);
+}
+
+.suape-cartao__descricao {
+  margin: var(--suape-esp-1) 0 0;
+  font-size: var(--suape-texto-sm);
+  color: var(--suape-texto-suave);
+}
+
+.suape-cartao__corpo {
+  padding: var(--suape-esp-5);
+}
+
+.suape-cartao__rodape {
+  display: flex;
+  align-items: center;
+  gap: var(--suape-esp-3);
+  padding: var(--suape-esp-3) var(--suape-esp-5) var(--suape-esp-5);
+}
+
+/* ==========================================================================
+   Campo de formulário
+   ========================================================================== */
+
+.suape-campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--suape-esp-2);
+}
+
+.suape-campo__rotulo {
+  font-size: var(--suape-texto-sm);
+  font-weight: var(--suape-peso-forte);
+  color: var(--suape-texto);
+}
+
+.suape-campo__obrigatorio {
+  color: var(--suape-erro);
+  margin-left: 2px;
+}
+
+.suape-entrada,
+.suape-area-texto,
+.suape-selecao {
+  width: 100%;
+  padding: var(--suape-esp-3);
+  background-color: var(--suape-superficie);
+  border: 1px solid var(--suape-borda);
+  border-radius: var(--suape-raio);
+  color: var(--suape-texto);
+  font-family: var(--suape-fonte);
+  font-size: var(--suape-texto-sm);
+  transition:
+    border-color var(--suape-duracao-rapida) var(--suape-curva),
+    box-shadow var(--suape-duracao-rapida) var(--suape-curva);
+}
+
+.suape-entrada::placeholder,
+.suape-area-texto::placeholder {
+  color: var(--suape-cinza-400);
+}
+
+.suape-entrada:focus,
+.suape-area-texto:focus,
+.suape-selecao:focus {
+  outline: none;
+  border-color: var(--suape-azul);
+  box-shadow: var(--suape-sombra-foco);
+}
+
+.suape-entrada:disabled,
+.suape-area-texto:disabled,
+.suape-selecao:disabled {
+  background-color: var(--suape-superficie-alt);
+  color: var(--suape-texto-suave);
+  cursor: not-allowed;
+}
+
+.suape-area-texto {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Estado de erro. Marque também aria-invalid no elemento. */
+.suape-entrada[aria-invalid='true'],
+.suape-area-texto[aria-invalid='true'],
+.suape-selecao[aria-invalid='true'] {
+  border-color: var(--suape-erro);
+}
+
+.suape-campo__ajuda {
+  font-size: var(--suape-texto-xs);
+  color: var(--suape-texto-suave);
+}
+
+.suape-campo__erro {
+  font-size: var(--suape-texto-xs);
+  color: var(--suape-erro);
+}
+
+/* ==========================================================================
+   Etiqueta
+   ========================================================================== */
+
+.suape-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--suape-esp-1);
+  padding: 3px var(--suape-esp-2);
+  border-radius: var(--suape-raio-total);
+  font-size: var(--suape-texto-xs);
+  font-weight: var(--suape-peso-forte);
+  letter-spacing: 0.04em;
+  background-color: var(--suape-azul-50);
+  color: var(--suape-azul);
+}
+
+.suape-etiqueta--destaque {
+  background-color: color-mix(in srgb, var(--suape-amarelo) 20%, transparent);
+  color: #7a5800;
+}
+.suape-etiqueta--sucesso {
+  background-color: color-mix(in srgb, var(--suape-sucesso) 15%, transparent);
+  color: var(--suape-sucesso);
+}
+.suape-etiqueta--erro {
+  background-color: color-mix(in srgb, var(--suape-erro) 15%, transparent);
+  color: var(--suape-erro);
+}
+.suape-etiqueta--neutra {
+  background-color: var(--suape-superficie-alt);
+  color: var(--suape-texto-suave);
+}
+
+/* ==========================================================================
+   Cabeçalho institucional
+   ========================================================================== */
+
+.suape-cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: var(--suape-z-cabecalho);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--suape-esp-5);
+  padding: var(--suape-esp-3) var(--suape-esp-6);
+  background-color: var(--suape-superficie);
+  border-bottom: 1px solid var(--suape-borda);
+}
+
+.suape-cabecalho__marca {
+  display: flex;
+  align-items: center;
+  gap: var(--suape-esp-3);
+  min-width: 0;
+}
+
+/* A logo no cabeçalho tem altura fixa; a largura acompanha a proporção */
+.suape-cabecalho__logo {
+  height: 34px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.suape-cabecalho__divisor {
+  width: 1px;
+  height: 26px;
+  background-color: var(--suape-borda);
+  flex-shrink: 0;
+}
+
+.suape-cabecalho__titulo {
+  margin: 0;
+  font-size: var(--suape-texto-base);
+  font-weight: var(--suape-peso-forte);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.suape-cabecalho__navegacao {
+  display: flex;
+  align-items: center;
+  gap: var(--suape-esp-1);
+}
+
+.suape-cabecalho__acoes {
+  display: flex;
+  align-items: center;
+  gap: var(--suape-esp-2);
+  flex-shrink: 0;
+}
+
+.suape-cabecalho__link {
+  padding: var(--suape-esp-2) var(--suape-esp-3);
+  border-radius: var(--suape-raio);
+  font-size: var(--suape-texto-sm);
+  font-weight: var(--suape-peso-forte);
+  color: var(--suape-texto-suave);
+  text-decoration: none;
+  transition: background-color var(--suape-duracao-rapida) var(--suape-curva),
+              color var(--suape-duracao-rapida) var(--suape-curva);
+}
+
+.suape-cabecalho__link:hover {
+  background-color: var(--suape-superficie-alt);
+  color: var(--suape-texto);
+}
+
+.suape-cabecalho__link[aria-current='page'] {
+  background-color: var(--suape-azul-50);
+  color: var(--suape-azul);
+}
+
+/* --- Variante em azul institucional ------------------------------------ */
+/* A logo dentro dela vira monocromática branca — ver regra .suape-em-azul */
+.suape-cabecalho--azul {
+  background-color: var(--suape-azul);
+  border-bottom-color: var(--suape-azul-escuro);
+  color: #ffffff;
+}
+.suape-cabecalho--azul .suape-cabecalho__titulo { color: #ffffff; }
+.suape-cabecalho--azul .suape-cabecalho__divisor { background-color: rgba(255, 255, 255, 0.3); }
+.suape-cabecalho--azul .suape-cabecalho__link { color: rgba(255, 255, 255, 0.75); }
+.suape-cabecalho--azul .suape-cabecalho__link:hover,
+.suape-cabecalho--azul .suape-cabecalho__link[aria-current='page'] {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .suape-cabecalho {
+    padding: var(--suape-esp-3) var(--suape-esp-4);
+  }
+  .suape-cabecalho__titulo {
+    display: none;
+  }
+  .suape-cabecalho__divisor {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Rodapé institucional
+   ========================================================================== */
+
+.suape-rodape {
+  padding: var(--suape-esp-6);
+  background-color: var(--suape-superficie);
+  border-top: 1px solid var(--suape-borda);
+  color: var(--suape-texto-suave);
+  font-size: var(--suape-texto-sm);
+}
+
+.suape-rodape__conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--suape-esp-5);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.suape-rodape__logo {
+  height: 30px;
+  width: auto;
+}
+
+.suape-rodape__assinatura {
+  font-size: var(--suape-texto-xs);
+  letter-spacing: var(--suape-rastreio-rotulo);
+  text-transform: uppercase;
+}
+
+.suape-rodape--azul {
+  background-color: var(--suape-azul);
+  border-top-color: var(--suape-azul-escuro);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ==========================================================================
+   Logo sobre fundo azul ou escuro
+   --------------------------------------------------------------------------
+   Regra do manual: sobre fundo azul ou escuro a marca é monocromática branca.
+
+   Duas técnicas, conforme o SVG estiver embutido no HTML ou carregado via
+   <img>. Para <img>, brightness(0) zera a cor e invert(1) leva a branco —
+   funciona independentemente das cores originais do arquivo.
+   ========================================================================== */
+
+/* A logo embutida acompanha a altura do container e mantém a proporção */
+.suape-logo svg {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+/* SVG embutido: pinta os elementos por classe */
+.suape-em-azul .suape-azul,
+.suape-em-azul .suape-amarelo,
+.suape-em-escuro .suape-azul,
+.suape-em-escuro .suape-amarelo {
+  fill: #ffffff;
+}
+
+/* SVG carregado via <img> ou background */
+.suape-em-azul img.suape-logo,
+.suape-em-escuro img.suape-logo {
+  filter: brightness(0) invert(1);
+}
+
+/* Cabeçalho e rodapé azuis aplicam a regra automaticamente */
+.suape-cabecalho--azul img.suape-logo,
+.suape-rodape--azul img.suape-logo {
+  filter: brightness(0) invert(1);
+}
+.suape-cabecalho--azul .suape-azul,
+.suape-cabecalho--azul .suape-amarelo,
+.suape-rodape--azul .suape-azul,
+.suape-rodape--azul .suape-amarelo {
+  fill: #ffffff;
+}

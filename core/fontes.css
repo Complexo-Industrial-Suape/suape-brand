@@ -1,0 +1,63 @@
+/* ==========================================================================
+   SUAPE — Tipografia institucional
+   --------------------------------------------------------------------------
+   A família é declarada como 'Matt'. Os nomes de arquivo trazem o sufixo
+   "Trial" do pacote original recebido, o que não reflete o licenciamento —
+   SUAPE detém a licença da família. Se os arquivos forem substituídos por
+   outra remessa, ajuste apenas os url(...) abaixo: nenhum componente muda.
+
+   A pilha em tokens.css termina em Outfit e Inter, que cobrem o intervalo até
+   a fonte carregar. Ver ../assets/fontes/LEIAME.md.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Matt';
+  src: url('../assets/fontes/Matt_Trial-Light-BF670897ed27830.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Matt';
+  src: url('../assets/fontes/Matt_Trial-LightItalic-BF670897ece0acb.ttf') format('truetype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Matt';
+  src: url('../assets/fontes/Matt_Trial-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Matt';
+  src: url('../assets/fontes/Matt_Trial-RegularItalic-BF670897ed2eb9c.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Matt';
+  src: url('../assets/fontes/Matt_Trial-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Matt';
+  src: url('../assets/fontes/Matt_Trial-BoldItalic-BF670897ec4353a.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* A Matt não tem peso 500/600. O navegador sintetiza uma variação a partir do
+   400, o que degrada o desenho das letras. Prefira 400 ou 700 — os tokens
+   --suape-peso-* já refletem isso. */

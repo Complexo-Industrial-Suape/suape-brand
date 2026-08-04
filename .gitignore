@@ -1,0 +1,20 @@
+node_modules/
+package-lock.json
+
+# Saída dos testes
+.teste.cjs
+*.tsbuildinfo
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*

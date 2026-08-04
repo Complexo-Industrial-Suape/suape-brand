@@ -1,0 +1,193 @@
+/* ==========================================================================
+   SUAPE — Splash screen
+   --------------------------------------------------------------------------
+   Estilos da tela de abertura e do palco da animação da marca.
+   Importe depois de tokens.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   Cores das peças do SVG
+   Fixas de propósito: a marca não muda de cor com o tema. Sobre fundo azul ou
+   escuro use a regra .suape-em-azul / .suape-em-escuro de componentes.css,
+   que troca tudo para branco monocromático.
+   ========================================================================== */
+
+.suape-azul { fill: #3257a4; }
+.suape-amarelo { fill: #fab400; }
+
+/* ==========================================================================
+   Sobreposição de tela cheia
+   ========================================================================== */
+
+.suape-splash {
+  position: fixed;
+  inset: 0;
+  z-index: var(--suape-z-splash, 99999);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Fundo branco é regra da marca para a abertura — ver GUIA-DE-MARCA.md */
+  background-color: #ffffff;
+  transition:
+    opacity var(--suape-duracao-lenta, 600ms) var(--suape-curva, cubic-bezier(0.16, 1, 0.3, 1)),
+    transform var(--suape-duracao-lenta, 600ms) var(--suape-curva, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+/* Estado de saída: some crescendo de leve, como se a marca avançasse */
+.suape-splash--saindo {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+/* Variantes de fundo, para uso fora da abertura oficial (demos, catálogos) */
+.suape-splash--offwhite { background-color: #f4f5f7; }
+.suape-splash--escuro { background-color: #18181b; }
+.suape-splash--transparente { background-color: transparent; }
+
+/* ==========================================================================
+   Palco
+   ========================================================================== */
+
+.suape-palco {
+  text-align: center;
+}
+
+.suape-viewport {
+  width: 680px;
+  max-width: 88vw;
+  margin: 0 auto;
+}
+
+/* O formato quadrado é bem mais alto: limita pela viewport para não estourar */
+.suape-viewport--quadrado {
+  width: 420px;
+  max-width: 72vw;
+}
+
+.suape-viewport svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* As peças saem muito além do viewBox durante a queda. Sem isto, o SVG
+     recorta os blocos no ar e a animação parece truncada. */
+  overflow: visible;
+}
+
+/* ==========================================================================
+   Legenda institucional
+   ========================================================================== */
+
+.suape-legenda {
+  margin-top: var(--suape-esp-5, 1.5rem);
+}
+
+.suape-legenda__titulo {
+  margin: 0;
+  font-family: var(--suape-fonte, sans-serif);
+  font-size: var(--suape-texto-2xl, 1.75rem);
+  font-weight: var(--suape-peso-forte, 700);
+  letter-spacing: 0.16em;
+  color: #3257a4;
+}
+
+.suape-legenda__subtitulo {
+  margin: var(--suape-esp-1, 0.25rem) 0 0;
+  font-family: var(--suape-fonte, sans-serif);
+  font-size: var(--suape-texto-xs, 0.75rem);
+  font-weight: var(--suape-peso-forte, 700);
+  letter-spacing: 0.22em;
+  color: #64748b;
+}
+
+.suape-legenda .suape-filete {
+  margin: var(--suape-esp-3, 0.75rem) auto 0;
+}
+
+/* Sobre fundo escuro a legenda inverte; a marca permanece nas cores oficiais */
+.suape-splash--escuro .suape-legenda__titulo { color: #ffffff; }
+.suape-splash--escuro .suape-legenda__subtitulo { color: #a1a1aa; }
+
+/* ==========================================================================
+   Tremor de impacto do sol central
+   ========================================================================== */
+
+.suape-tremor {
+  animation: suape-tremor 0.18s ease-in-out;
+}
+
+@keyframes suape-tremor {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-3px, 2px); }
+  50% { transform: translate(3px, -2px); }
+  75% { transform: translate(-2px, 1px); }
+}
+
+/* ==========================================================================
+   Controles de reprodução
+   Só aparecem com a prop `controles` — para catálogo e demonstração da marca,
+   não para a abertura em produção.
+   ========================================================================== */
+
+.suape-palco__controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--suape-esp-2, 0.5rem);
+  margin-top: var(--suape-esp-5, 1.5rem);
+}
+
+/* ==========================================================================
+   Botão de pular
+   ========================================================================== */
+
+.suape-splash__pular {
+  position: absolute;
+  top: var(--suape-esp-5, 1.5rem);
+  right: var(--suape-esp-5, 1.5rem);
+  padding: var(--suape-esp-2, 0.5rem) var(--suape-esp-4, 1rem);
+  background: transparent;
+  border: 1px solid #d3d5dc;
+  border-radius: 9999px;
+  color: #64748b;
+  font-family: var(--suape-fonte, sans-serif);
+  font-size: var(--suape-texto-xs, 0.75rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 140ms, color 140ms;
+}
+
+.suape-splash__pular:hover {
+  border-color: #3257a4;
+  color: #3257a4;
+}
+
+@media (max-width: 640px) {
+  .suape-legenda__titulo { font-size: var(--suape-texto-xl, 1.375rem); }
+  .suape-legenda__subtitulo { font-size: 0.625rem; letter-spacing: 0.16em; }
+}
+
+/* ==========================================================================
+   Movimento reduzido
+   --------------------------------------------------------------------------
+   Uma marca despencando na tela é exatamente o tipo de movimento que dispara
+   desconforto vestibular. Quem pediu movimento reduzido vê a marca montada,
+   sem queda nem tremor. O componente também detecta a preferência via JS e
+   pula a timeline — este bloco é a rede de segurança do lado do CSS.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .suape-splash {
+    transition: opacity 200ms linear;
+  }
+  .suape-splash--saindo {
+    transform: none;
+  }
+  .suape-tremor {
+    animation: none;
+  }
+}

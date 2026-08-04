@@ -1,0 +1,24 @@
+# Normaliza quebras de linha no repositório: LF no commit, nativo no checkout.
+# Sem isto, um kit editado no Windows e outro no Linux geram diffs inteiros de
+# arquivo a cada commit.
+* text=auto eol=lf
+
+# Binários — nunca converter
+*.otf   binary
+*.ttf   binary
+*.woff  binary
+*.woff2 binary
+*.png   binary
+*.jpg   binary
+*.pdf   binary
+
+*.svg   text eol=lf
+
+# Artefatos do gerador: colapsados por padrão na revisão de PR, já que derivam
+# de fontes-originais/ e a regeneração é determinística.
+# fontes-originais/ fica DE FORA de propósito — mudança na fonte da marca é a
+# coisa mais importante de se revisar com atenção neste repositório.
+assets/logos/**      linguist-generated=true
+core/logo-data.js    linguist-generated=true
+core/logo-data.json  linguist-generated=true
+core/logo-data.d.ts  linguist-generated=true

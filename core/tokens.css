@@ -1,0 +1,167 @@
+/* ==========================================================================
+   SUAPE — Design Tokens
+   Coordenadoria de Inovação de Suape
+   --------------------------------------------------------------------------
+   Camada base do kit. Importe este arquivo antes de qualquer outro.
+   Todo o restante (componentes, splash screen) consome estas variáveis —
+   nenhum valor de cor ou espaçamento aparece hardcoded fora daqui.
+   ========================================================================== */
+
+:root {
+  /* --- Marca ------------------------------------------------------------ */
+  --suape-azul: #3257a4;
+  --suape-amarelo: #fab400;
+
+  /* Variações derivadas, para estados de interface */
+  --suape-azul-escuro: #274485;
+  --suape-azul-claro: #4a72c4;
+  --suape-amarelo-escuro: #e0a200;
+  --suape-amarelo-claro: #ffc733;
+
+  /* Tintas do azul institucional, para fundos e bordas sutis */
+  --suape-azul-50: #eef2fa;
+  --suape-azul-100: #d8e1f3;
+  --suape-azul-200: #b0c2e6;
+  --suape-azul-600: var(--suape-azul);
+  --suape-azul-900: #1c3160;
+
+  /* --- Neutros ---------------------------------------------------------- */
+  --suape-branco: #ffffff;
+  --suape-offwhite: #f4f5f7;
+  --suape-cinza-100: #e9eaee;
+  --suape-cinza-200: #d3d5dc;
+  --suape-cinza-400: #9296a3;
+  --suape-cinza-600: #64748b;
+  --suape-cinza-800: #33384a;
+  --suape-cinza-900: #18181b;
+
+  /* --- Semânticos ------------------------------------------------------- */
+  --suape-sucesso: #16a34a;
+  --suape-atencao: #d97706;
+  --suape-erro: #dc2626;
+  --suape-info: var(--suape-azul);
+
+  /* --- Papéis de superfície e texto ------------------------------------- */
+  /* Reatribuídos em [data-tema="escuro"] — use sempre estes, nunca as cores cruas. */
+  --suape-fundo: var(--suape-offwhite);
+  --suape-superficie: var(--suape-branco);
+  --suape-superficie-alt: var(--suape-azul-50);
+  --suape-borda: var(--suape-cinza-200);
+  --suape-borda-forte: var(--suape-cinza-400);
+  --suape-texto: #0f172a;
+  --suape-texto-suave: var(--suape-cinza-600);
+  --suape-texto-invertido: var(--suape-branco);
+
+  /* --- Tipografia ------------------------------------------------------- */
+  /* Matt é a família institucional; Outfit e Inter cobrem o intervalo até ela
+     carregar. Ver assets/fontes/LEIAME.md. */
+  --suape-fonte: 'Matt', 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont,
+                 'Segoe UI', Roboto, sans-serif;
+  --suape-fonte-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+  --suape-texto-xs: 0.75rem;    /* 12px */
+  --suape-texto-sm: 0.875rem;   /* 14px */
+  --suape-texto-base: 1rem;     /* 16px */
+  --suape-texto-lg: 1.125rem;   /* 18px */
+  --suape-texto-xl: 1.375rem;   /* 22px */
+  --suape-texto-2xl: 1.75rem;   /* 28px */
+  --suape-texto-3xl: 2.25rem;   /* 36px */
+  --suape-texto-4xl: 3rem;      /* 48px */
+
+  --suape-peso-leve: 300;
+  --suape-peso-normal: 400;
+  --suape-peso-medio: 500;
+  --suape-peso-forte: 700;
+
+  --suape-entrelinha-apertada: 1.2;
+  --suape-entrelinha: 1.55;
+  --suape-entrelinha-solta: 1.75;
+
+  /* Rastreamento institucional: a marca usa caixa alta espaçada em rótulos */
+  --suape-rastreio-rotulo: 0.14em;
+  --suape-rastreio-titulo: 0.02em;
+
+  /* --- Espaçamento (escala de 4px) -------------------------------------- */
+  --suape-esp-1: 0.25rem;
+  --suape-esp-2: 0.5rem;
+  --suape-esp-3: 0.75rem;
+  --suape-esp-4: 1rem;
+  --suape-esp-5: 1.5rem;
+  --suape-esp-6: 2rem;
+  --suape-esp-7: 3rem;
+  --suape-esp-8: 4rem;
+
+  /* --- Raios ------------------------------------------------------------ */
+  --suape-raio-sm: 4px;
+  --suape-raio: 8px;
+  --suape-raio-lg: 14px;
+  --suape-raio-xl: 20px;
+  --suape-raio-total: 9999px;
+
+  /* --- Sombras ---------------------------------------------------------- */
+  --suape-sombra-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --suape-sombra: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --suape-sombra-lg: 0 20px 40px rgba(15, 23, 42, 0.10);
+  --suape-sombra-foco: 0 0 0 3px rgba(50, 87, 164, 0.35);
+
+  /* --- Movimento -------------------------------------------------------- */
+  --suape-duracao-rapida: 140ms;
+  --suape-duracao: 240ms;
+  --suape-duracao-lenta: 600ms;
+  --suape-curva: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* --- Camadas ---------------------------------------------------------- */
+  --suape-z-cabecalho: 100;
+  --suape-z-modal: 1000;
+  --suape-z-splash: 99999;
+}
+
+/* --------------------------------------------------------------------------
+   Tema escuro. Só os papéis mudam — as cores de marca são as mesmas, exceto
+   pelo azul, que é clareado para manter contraste legível sobre fundo escuro.
+   -------------------------------------------------------------------------- */
+:root[data-tema='escuro'] {
+  --suape-fundo: var(--suape-cinza-900);
+  --suape-superficie: #212127;
+  --suape-superficie-alt: #2b2b33;
+  --suape-borda: #3a3a44;
+  --suape-borda-forte: #52525e;
+  --suape-texto: #f4f4f5;
+  --suape-texto-suave: #a1a1aa;
+  --suape-texto-invertido: #18181b;
+
+  --suape-azul: #6f92d6;
+  --suape-azul-escuro: #5a7dc4;
+  --suape-azul-50: #232b3d;
+  --suape-azul-100: #2c3750;
+
+  --suape-sombra-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --suape-sombra: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --suape-sombra-lg: 0 20px 40px rgba(0, 0, 0, 0.55);
+  --suape-sombra-foco: 0 0 0 3px rgba(111, 146, 214, 0.45);
+}
+
+/* Segue a preferência do sistema quando o projeto não fixa um tema.
+   O atributo data-tema no <html> sempre vence — inclusive para forçar claro. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema]) {
+    --suape-fundo: var(--suape-cinza-900);
+    --suape-superficie: #212127;
+    --suape-superficie-alt: #2b2b33;
+    --suape-borda: #3a3a44;
+    --suape-borda-forte: #52525e;
+    --suape-texto: #f4f4f5;
+    --suape-texto-suave: #a1a1aa;
+    --suape-texto-invertido: #18181b;
+
+    --suape-azul: #6f92d6;
+    --suape-azul-escuro: #5a7dc4;
+    --suape-azul-50: #232b3d;
+    --suape-azul-100: #2c3750;
+
+    --suape-sombra-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --suape-sombra: 0 4px 12px rgba(0, 0, 0, 0.45);
+    --suape-sombra-lg: 0 20px 40px rgba(0, 0, 0, 0.55);
+    --suape-sombra-foco: 0 0 0 3px rgba(111, 146, 214, 0.45);
+  }
+}

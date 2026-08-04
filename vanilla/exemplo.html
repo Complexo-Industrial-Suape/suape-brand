@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kit de Marca SUAPE — Demonstração</title>
+
+  <link rel="stylesheet" href="../core/tokens.css">
+  <link rel="stylesheet" href="../core/fontes.css">
+  <link rel="stylesheet" href="../core/base.css">
+  <link rel="stylesheet" href="../core/componentes.css">
+  <link rel="stylesheet" href="../core/splash.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <style>
+    .demo { max-width: 1100px; margin: 0 auto; padding: var(--suape-esp-7) var(--suape-esp-5); }
+    .demo section { margin-bottom: var(--suape-esp-8); }
+    .demo h2 { display: flex; align-items: center; gap: var(--suape-esp-3); }
+    .linha { display: flex; flex-wrap: wrap; gap: var(--suape-esp-3); align-items: center; }
+    .grade { display: grid; gap: var(--suape-esp-5); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .palco-demo {
+      background: var(--suape-superficie);
+      border: 1px solid var(--suape-borda);
+      border-radius: var(--suape-raio-lg);
+      padding: var(--suape-esp-6);
+    }
+    .amostra-cor {
+      display: flex; flex-direction: column; gap: var(--suape-esp-2);
+      font-size: var(--suape-texto-xs);
+    }
+    .amostra-cor__bloco { height: 64px; border-radius: var(--suape-raio); border: 1px solid var(--suape-borda); }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho institucional -->
+  <header class="suape-cabecalho">
+    <div class="suape-cabecalho__marca">
+      <span class="suape-logo suape-cabecalho__logo" id="logoCabecalho"></span>
+      <span class="suape-cabecalho__divisor" aria-hidden="true"></span>
+      <h1 class="suape-cabecalho__titulo">Kit de Marca — Demonstração</h1>
+    </div>
+    <nav class="suape-cabecalho__navegacao" aria-label="Navegação principal">
+      <a class="suape-cabecalho__link" href="#marca" aria-current="page">Marca</a>
+      <a class="suape-cabecalho__link" href="#cores">Cores</a>
+      <a class="suape-cabecalho__link" href="#componentes">Componentes</a>
+    </nav>
+    <div class="suape-cabecalho__acoes">
+      <button class="suape-btn suape-btn--sutil suape-btn--pequeno" id="btnTema">Tema escuro</button>
+    </div>
+  </header>
+
+  <main class="demo">
+
+    <section id="marca">
+      <h2>Marca animada <span class="suape-etiqueta">2 formatos × 2 estilos</span></h2>
+      <p>A mesma animação usada na tela de abertura dos sistemas.</p>
+
+      <div class="palco-demo">
+        <div id="palcoDemo"></div>
+      </div>
+
+      <div class="linha" style="margin-top: var(--suape-esp-4);">
+        <button class="suape-btn suape-btn--contorno suape-btn--pequeno" data-formato="horizontal">Horizontal</button>
+        <button class="suape-btn suape-btn--contorno suape-btn--pequeno" data-formato="quadrado">Quadrado (CIN)</button>
+        <span style="width: 1px; height: 24px; background: var(--suape-borda);"></span>
+        <button class="suape-btn suape-btn--contorno suape-btn--pequeno" data-estilo="caindo">Bloquinhos caindo</button>
+        <button class="suape-btn suape-btn--contorno suape-btn--pequeno" data-estilo="convergencia">Convergência</button>
+        <span style="width: 1px; height: 24px; background: var(--suape-borda);"></span>
+        <button class="suape-btn suape-btn--primario suape-btn--pequeno" id="btnSplash">Ver splash em tela cheia</button>
+      </div>
+    </section>
+
+    <section id="cores">
+      <h2>Cores</h2>
+      <div class="grade">
+        <div class="amostra-cor">
+          <div class="amostra-cor__bloco" style="background: var(--suape-azul);"></div>
+          <strong>Azul institucional</strong><code>#3257A4</code>
+        </div>
+        <div class="amostra-cor">
+          <div class="amostra-cor__bloco" style="background: var(--suape-amarelo);"></div>
+          <strong>Amarelo inovação</strong><code>#FAB400</code>
+        </div>
+        <div class="amostra-cor">
+          <div class="amostra-cor__bloco" style="background: var(--suape-superficie);"></div>
+          <strong>Superfície</strong><code>--suape-superficie</code>
+        </div>
+        <div class="amostra-cor">
+          <div class="amostra-cor__bloco" style="background: var(--suape-fundo);"></div>
+          <strong>Fundo</strong><code>--suape-fundo</code>
+        </div>
+      </div>
+    </section>
+
+    <section id="componentes">
+      <h2>Componentes</h2>
+
+      <h3>Botões</h3>
+      <div class="linha">
+        <button class="suape-btn suape-btn--primario">Primário</button>
+        <button class="suape-btn suape-btn--destaque">Destaque</button>
+        <button class="suape-btn suape-btn--contorno">Contorno</button>
+        <button class="suape-btn suape-btn--sutil">Sutil</button>
+        <button class="suape-btn suape-btn--perigo">Perigo</button>
+        <button class="suape-btn suape-btn--primario" disabled>Desabilitado</button>
+      </div>
+
+      <h3 style="margin-top: var(--suape-esp-6);">Etiquetas</h3>
+      <div class="linha">
+        <span class="suape-etiqueta">Padrão</span>
+        <span class="suape-etiqueta suape-etiqueta--destaque">Destaque</span>
+        <span class="suape-etiqueta suape-etiqueta--sucesso">Aprovado</span>
+        <span class="suape-etiqueta suape-etiqueta--erro">Pendente</span>
+        <span class="suape-etiqueta suape-etiqueta--neutra">Rascunho</span>
+      </div>
+
+      <h3 style="margin-top: var(--suape-esp-6);">Cartões e formulário</h3>
+      <div class="grade">
+        <div class="suape-cartao suape-cartao--assinado">
+          <div class="suape-cartao__cabecalho">
+            <h3 class="suape-cartao__titulo">Cartão assinado</h3>
+            <p class="suape-cartao__descricao">Com o fio institucional no topo</p>
+          </div>
+          <div class="suape-cartao__corpo">
+            <div class="suape-campo">
+              <label class="suape-campo__rotulo" for="campoNome">
+                Nome do projeto<span class="suape-campo__obrigatorio">*</span>
+              </label>
+              <input class="suape-entrada" id="campoNome" placeholder="Ex.: Portal de Inovação">
+              <span class="suape-campo__ajuda">Como aparecerá nos relatórios.</span>
+            </div>
+          </div>
+          <div class="suape-cartao__rodape">
+            <button class="suape-btn suape-btn--primario suape-btn--pequeno">Salvar</button>
+            <button class="suape-btn suape-btn--sutil suape-btn--pequeno">Cancelar</button>
+          </div>
+        </div>
+
+        <div class="suape-cartao suape-cartao--elevado">
+          <div class="suape-cartao__corpo">
+            <div class="suape-campo">
+              <label class="suape-campo__rotulo" for="campoErro">Campo com erro</label>
+              <input class="suape-entrada" id="campoErro" aria-invalid="true" value="valor inválido">
+              <span class="suape-campo__erro">Informe um valor válido.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-top: var(--suape-esp-6);">Cabeçalho em azul institucional</h3>
+      <p><small>A logo vira monocromática branca automaticamente.</small></p>
+      <header class="suape-cabecalho suape-cabecalho--azul" style="position: static; border-radius: var(--suape-raio-lg);">
+        <div class="suape-cabecalho__marca">
+          <span class="suape-logo suape-cabecalho__logo" id="logoAzul"></span>
+          <span class="suape-cabecalho__divisor" aria-hidden="true"></span>
+          <h2 class="suape-cabecalho__titulo" style="font-size: var(--suape-texto-base);">Sistema Interno</h2>
+        </div>
+        <nav class="suape-cabecalho__navegacao">
+          <a class="suape-cabecalho__link" href="#" aria-current="page">Início</a>
+          <a class="suape-cabecalho__link" href="#">Relatórios</a>
+        </nav>
+      </header>
+    </section>
+
+  </main>
+
+  <footer class="suape-rodape">
+    <div class="suape-rodape__conteudo">
+      <span class="suape-logo suape-rodape__logo" id="logoRodape"></span>
+      <span class="suape-rodape__assinatura">SUAPE — Coordenadoria de Inovação</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { montarSVG, criarTimeline } from '../core/animacao.js';
+    import { exibirSplash } from './suape-splash.js';
+
+    // Logos estáticas
+    for (const id of ['logoCabecalho', 'logoAzul', 'logoRodape']) {
+      document.getElementById(id).innerHTML = montarSVG('horizontal');
+    }
+
+    // Palco de demonstração
+    let formato = 'horizontal';
+    let estilo = 'caindo';
+    let linha = null;
+
+    const palco = document.getElementById('palcoDemo');
+
+    function montarPalco() {
+      linha?.kill();
+      palco.innerHTML =
+        `<div class="suape-viewport${formato === 'quadrado' ? ' suape-viewport--quadrado' : ''}" id="vp">${montarSVG(formato)}</div>` +
+        `<div class="suape-legenda" id="lg">` +
+        `<h2 class="suape-legenda__titulo">SUAPE</h2>` +
+        `<p class="suape-legenda__subtitulo">COORDENADORIA DE INOVAÇÃO</p>` +
+        `<div class="suape-filete"></div></div>`;
+
+      const vp = document.getElementById('vp');
+      linha = criarTimeline(gsap, {
+        raiz: vp, viewport: vp,
+        legenda: document.getElementById('lg'),
+        cartao: palco,
+        formato, estilo,
+      });
+    }
+
+    document.querySelectorAll('[data-formato]').forEach((b) =>
+      b.addEventListener('click', () => { formato = b.dataset.formato; montarPalco(); }));
+    document.querySelectorAll('[data-estilo]').forEach((b) =>
+      b.addEventListener('click', () => { estilo = b.dataset.estilo; montarPalco(); }));
+
+    document.getElementById('btnSplash').addEventListener('click', () => {
+      exibirSplash({ formato, estilo, som: true, permitirPular: true });
+    });
+
+    // Alternância de tema
+    const btnTema = document.getElementById('btnTema');
+    btnTema.addEventListener('click', () => {
+      const escuro = document.documentElement.dataset.tema === 'escuro';
+      document.documentElement.dataset.tema = escuro ? 'claro' : 'escuro';
+      btnTema.textContent = escuro ? 'Tema escuro' : 'Tema claro';
+    });
+
+    montarPalco();
+  </script>
+</body>
+</html>
