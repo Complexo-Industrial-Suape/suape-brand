@@ -145,6 +145,16 @@ def svg_wrap(viewbox, corpo, titulo):
             f'aria-label="{titulo}">\n{corpo}\n</svg>\n')
 
 
+def escrever(caminho, conteudo):
+    """Grava sempre com LF, inclusive no Windows.
+
+    Sem newline="\\n" o Python traduz cada \\n para CRLF, e como o repositorio
+    armazena LF (ver .gitattributes) todo arquivo gerado apareceria como
+    modificado no git status mesmo sem ter mudado uma virgula.
+    """
+    caminho.write_text(conteudo, encoding="utf-8", newline="\n")
+
+
 # ------------------------------------------------------------------- main ---
 
 def main():
@@ -162,7 +172,7 @@ def main():
     for ident, el in {**horiz, **quad}.items():
         vb = VB_Q if ident.startswith("sq-") else VB_H
         conteudo = svg_wrap(vb, marcacao(ident, el), f"Peca {ident} da marca SUAPE")
-        (dir_svgs / f"{ident}.svg").write_text(conteudo, encoding="utf-8")
+        escrever(dir_svgs / f"{ident}.svg", conteudo)
 
     # 2. Logos compostas -------------------------------------------------------
     def compor(mapa, ids, vb, titulo):
@@ -183,7 +193,7 @@ def main():
             VB_Q, "Logo quadrado CIN - Coordenadoria de Inovacao"),
     }
     for nome, conteudo in arquivos.items():
-        (dir_logos / nome).write_text(conteudo, encoding="utf-8")
+        escrever(dir_logos / nome, conteudo)
 
     # 3. logo-data canonico ----------------------------------------------------
     def serializar(mapa, anim, vb):
@@ -212,8 +222,8 @@ def main():
     }
     destino_dados = DEST / "core"
     destino_dados.mkdir(parents=True, exist_ok=True)
-    (destino_dados / "logo-data.json").write_text(
-        json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
+    escrever(destino_dados / "logo-data.json",
+             json.dumps(dados, ensure_ascii=False, indent=2))
 
     # 4. Modulo ESM ------------------------------------------------------------
     # Fonte unica para o React e para o vanilla. Nao editar a mao: e sobrescrito.
@@ -230,7 +240,7 @@ def main():
         "export const LOGOS = { horizontal: LOGO_HORIZONTAL, quadrado: LOGO_QUADRADO };\n\n"
         "export default LOGOS;\n"
     )
-    (destino_dados / "logo-data.js").write_text(cabecalho + corpo_js, encoding="utf-8")
+    escrever(destino_dados / "logo-data.js", cabecalho + corpo_js)
 
     # Tipos para consumo em TypeScript
     tipos = cabecalho + """export interface ParametrosEntrada {
@@ -268,7 +278,7 @@ export declare const LOGOS: { horizontal: FormatoLogo; quadrado: FormatoLogo };
 declare const _default: typeof LOGOS;
 export default _default;
 """
-    (destino_dados / "logo-data.d.ts").write_text(tipos, encoding="utf-8")
+    escrever(destino_dados / "logo-data.d.ts", tipos)
 
     print(f"OK: {len(horiz)} pecas horizontais + {len(quad)} pecas quadradas")
     print(f"OK: {len(arquivos)} logos compostas")
