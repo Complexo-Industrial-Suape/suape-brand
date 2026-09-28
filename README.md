@@ -54,25 +54,37 @@ flowchart TD
 - Node.js 18+ instalado.
 - Python 3 instalado (apenas para recompilação de assets vetoriais).
 
-### Passo a passo para rodar na máquina
+### Passo a Passo de Instalação Manual
 
-1. **Clonar e instalar dependências**:
-   ```bash
-   git clone https://github.com/Complexo-Industrial-Suape/suape-brand.git
-   cd suape-brand
-   npm install
-   ```
+#### No Windows (PowerShell)
+```powershell
+# 1. Acessar o diretório do design system
+cd suape-brand
 
-2. **Executar a suíte de validação completa**:
-   ```bash
-   npm run testar
-   ```
-   *(No Windows PowerShell, se houver bloqueio de script, use: `cmd.exe /c "npm run testar"`)*.
+# 2. Instalar dependências
+npm install
 
-3. **Recompilar vetores a partir das pranchetas (opcional)**:
-   ```bash
-   npm run gerar-assets
-   ```
+# 3. Executar a suíte de validação completa
+cmd.exe /c "npm run testar"
+
+# 4. Servir demonstração no navegador
+npx serve .
+```
+
+#### No macOS / Linux (Bash/Zsh)
+```bash
+# 1. Acessar o diretório do design system
+cd suape-brand
+
+# 2. Instalar dependências
+npm install
+
+# 3. Executar a suíte de validação completa
+npm run testar
+
+# 4. Servir demonstração no navegador
+npx serve .
+```
 
 4. **Visualizar a demonstração no navegador**:
    Abra o arquivo `vanilla/exemplo.html` em qualquer navegador ou sirva localmente:
