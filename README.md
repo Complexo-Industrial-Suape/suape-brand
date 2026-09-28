@@ -1,88 +1,139 @@
-# Kit de Marca SUAPE
+# suape-brand — Design System e Kit de Marca Institucional
 
-Identidade visual da Coordenadoria de Inovação de Suape, empacotada para uso em
-qualquer projeto interno — React, Vite, Next, HTML estático, PHP.
-
-Entrega três coisas: a **tela de abertura animada**, os **tokens de design** e
-os **componentes de interface** com a marca aplicada.
+Kit de identidade visual e biblioteca de componentes da Coordenadoria de Inovação de Suape. Centraliza os tokens gráficos, a tela de abertura animada, a síntese de áudio institucional e os componentes de interface compartilhados entre os sistemas internos da autoridade portuária.
 
 ---
 
-## Como adotar
+## 1. O que é o sistema e qual problema resolve?
 
-Clone o kit dentro do seu projeto e adicione ao `.gitignore`. Nada de copiar e
-colar: quando o kit for atualizado, um `git pull` traz a versão nova.
+Antes deste kit, cada sistema da instituição implementava sua própria versão da marca SUAPE. Vetores copiados manualmente introduziam distorções em curvas de Bézier, paletas de cores divergiam entre aplicações e telas de carregamento variavam em tempo de animação e peso de arquivos.
 
-```bash
-cd seu-projeto
-git clone https://github.com/Complexo-Industrial-Suape/suape-brand.git
-echo "suape-brand/" >> .gitignore
-```
-
-```
-seu-projeto/
-├── src/
-├── .gitignore          ← com suape-brand/ dentro
-└── suape-brand/        ← o clone
-```
-
-Para atualizar depois:
-
-```bash
-cd suape-brand && git pull
-```
-
-A única dependência externa é o GSAP, e só se você for usar a animação.
-
-> **Por que ignorar no Git em vez de commitar?** Uma cópia commitada vira um
-> retrato congelado que ninguém lembra de atualizar — foi assim que três
-> versões divergentes deste kit passaram a existir ao mesmo tempo, uma delas
-> com os vetores da marca corrompidos. Mantendo como clone, existe uma origem
-> só e a atualização é explícita.
-
-### Se preferir prender a uma versão
-
-Para que o kit só mude quando você decidir, use um submódulo — ele registra o
-commit exato no seu repositório:
-
-```bash
-git submodule add https://github.com/Complexo-Industrial-Suape/suape-brand.git
-git submodule update --remote suape-brand   # quando quiser atualizar
-```
-
-Quem clonar seu projeto precisa de `git clone --recurse-submodules`.
+O `suape-brand` resolve essa fragmentação através de uma única fonte canônica:
+- Fornece a geometria vetorial exata extraída das pranchetas oficiais da marca.
+- Disponibiliza tokens de cores, tipografia (família Matt), espaçamentos e raios via variáveis CSS puras.
+- Entrega a tela de abertura oficial (`SuapeSplash`) com física de impacto calibrada e síntese sonora em tempo real sem arquivos pesados de áudio.
+- Oferece componentes de interface acessíveis para React e classes utilitárias para projetos em HTML puro ou linguagens de backend (PHP, Python/Django).
 
 ---
 
-## Início rápido
+## 2. Desenho Geral da Solução (C4 Context)
 
-### React / Vite / Next
+O diagrama abaixo apresenta o modelo de contexto do `suape-brand` e a forma como os sistemas da Coordenadoria de Inovação consomem seus módulos:
 
+```mermaid
+flowchart TD
+    subgraph DesignSystem["suape-brand (Design System & Kit de Marca)"]
+        Core["Camada Core<br/>(tokens.css, logo-data.js, animacao.js, som.js)"]
+        ReactPkg["Camada React<br/>(SuapeSplash, SuapeLogo, Botão, Entrada, Cartão)"]
+        VanillaPkg["Camada Vanilla<br/>(suape-splash.js, componentes.css)"]
+    end
+
+    subgraph Consumidores["Sistemas Consumidores Oficiais"]
+        SADEPE["SADEPE<br/>(Sistema de Acompanhamento de Desempenho Portuário)<br/>Stack: Next.js / React 19"]
+        DRIVE["Suape Drive<br/>(Gestão e Compartilhamento de Documentos)<br/>Stack: React / Vite"]
+        INOVA["Prêmio Inova da Indústria<br/>(Portal de Inscrições e Avaliação)<br/>Stack: Web / HTML / PHP"]
+    end
+
+    Devs["Equipe de Desenvolvimento & Inovação"] -->|Mantém assets e código| DesignSystem
+
+    Core -->|CSS Tokens e Vetores| SADEPE
+    ReactPkg -->|Componentes e Splash| SADEPE
+
+    Core -->|CSS Tokens e Layout| DRIVE
+    ReactPkg -->|Componentes e Splash| DRIVE
+
+    Core -->|tokens.css e componentes.css| INOVA
+    VanillaPkg -->|suape-splash.js drop-in| INOVA
+```
+
+---
+
+## 3. Quickstart e Execução Local (< 5 min)
+
+### Pré-requisitos
+- Node.js 18+ instalado.
+- Python 3 instalado (apenas para recompilação de assets vetoriais).
+
+### Passo a passo para rodar na máquina
+
+1. **Clonar e instalar dependências**:
+   ```bash
+   git clone https://github.com/Complexo-Industrial-Suape/suape-brand.git
+   cd suape-brand
+   npm install
+   ```
+
+2. **Executar a suíte de validação completa**:
+   ```bash
+   npm run testar
+   ```
+   *(No Windows PowerShell, se houver bloqueio de script, use: `cmd.exe /c "npm run testar"`)*.
+
+3. **Recompilar vetores a partir das pranchetas (opcional)**:
+   ```bash
+   npm run gerar-assets
+   ```
+
+4. **Visualizar a demonstração no navegador**:
+   Abra o arquivo `vanilla/exemplo.html` em qualquer navegador ou sirva localmente:
+   ```bash
+   npx serve .
+   ```
+   Acesse `http://localhost:3000/vanilla/exemplo.html` para testar os formatos horizontal e quadrado, os estilos de animação e os componentes de formulário.
+
+---
+
+## 4. Variáveis e Configurações
+
+O kit é orientado a variáveis CSS nativas (`:root`), eliminando a necessidade de pré-processadores.
+
+### Principais Variáveis CSS
+
+| Token | Valor Padrão | Aplicação |
+| :--- | :--- | :--- |
+| `--suape-azul` | `#3257a4` | Estrutura principal da marca, botões de ação e links |
+| `--suape-amarelo` | `#fab400` | Sol central da marca, acentos pontuais (nunca texto branco sobre amarelo) |
+| `--suape-fundo` | `#f4f5f7` | Fundo base das aplicações (alterna no tema escuro) |
+| `--suape-superficie` | `#ffffff` | Superfície de cartões, formulários e painéis |
+| `--suape-borda` | `#d3d5dc` | Contornos de campos e divisórias |
+| `--suape-texto` | `#0f172a` | Cor tipográfica principal para contraste legível |
+| `--suape-fonte` | `'Outfit', 'Inter', sans-serif` | Pilha tipográfica para texto corrente |
+| `--suape-fonte-titulo` | `'Matt', 'Outfit', sans-serif` | Tipografia institucional para títulos e logotipos |
+| `--suape-z-splash` | `99999` | Camada superior absoluta da tela de abertura |
+
+Para a listagem detalhada de todos os tokens de escala e raios, consulte [`docs/variables.md`](docs/variables.md).
+
+### Integração em Projetos Consumidores
+
+#### Em Projetos Next.js / Vite (React)
+Instale o GSAP como dependência e importe os estilos na raiz (`layout.tsx` ou `main.tsx`):
 ```bash
 npm install gsap
 ```
 
 ```tsx
-import { EnvolverComSplash } from './suape-brand/react';
 import './suape-brand/core/tokens.css';
 import './suape-brand/core/fontes.css';
 import './suape-brand/core/base.css';
+import { EnvolverComSplash } from './suape-brand/react';
 
-export default function App() {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <EnvolverComSplash umaVezPorSessao>
-      <SuasRotas />
-    </EnvolverComSplash>
+    <html lang="pt-BR">
+      <body>
+        <EnvolverComSplash umaVezPorSessao>
+          {children}
+        </EnvolverComSplash>
+      </body>
+    </html>
   );
 }
 ```
 
-### HTML, PHP, Django, Rails
-
+#### Em Projetos HTML / PHP / Legados
 ```html
 <link rel="stylesheet" href="/suape-brand/core/tokens.css">
 <link rel="stylesheet" href="/suape-brand/core/fontes.css">
-<link rel="stylesheet" href="/suape-brand/core/base.css">
 <link rel="stylesheet" href="/suape-brand/core/componentes.css">
 <link rel="stylesheet" href="/suape-brand/core/splash.css">
 
@@ -93,146 +144,99 @@ export default function App() {
 </script>
 ```
 
-### Só os tokens, sem animação
+---
 
-Se você quer apenas as cores e a tipografia certas:
+## 5. Matriz de Acesso e Consumo
 
-```css
-@import './suape-brand/core/tokens.css';
-@import './suape-brand/core/fontes.css';
+O `suape-brand` é um pacote de infraestrutura de design distribuído internamente. A matriz abaixo estabelece como cada sistema cliente integra e consome o kit:
+
+| Sistema Consumidor | Responsável Técnico | Modo de Importação | Escopo Utilizado |
+| :--- | :--- | :--- | :--- |
+| **SADEPE** | Time de Sistemas Portuários | Submódulo Git em `src/suape-brand` | `SuapeSplash`, `tokens.css`, `SuapeLogo`, `SuapeCabecalho` |
+| **Suape Drive** | Time de Aplicações Internas | Clone local ignorado no `.gitignore` | `EnvolverComSplash`, `ui.tsx` (Botões, Cartões, Entradas), `tokens.css` |
+| **Prêmio Inova da Indústria** | Time de Portais Web | Arquivos estáticos servidos via CDN/Nginx | `core/componentes.css`, `suape-splash.js`, `tokens.css` |
+
+### Regra de Versionamento nos Projetos
+Para evitar cópias congeladas e desatualizadas, utilize submódulo Git:
+```bash
+git submodule add https://github.com/Complexo-Industrial-Suape/suape-brand.git
 ```
-
-E use as variáveis: `var(--suape-azul)`, `var(--suape-fonte)`, `var(--suape-esp-4)`.
+Ou adicione o diretório ao `.gitignore` do projeto consumidor e execute `git pull` durante o pipeline de integração contínua.
 
 ---
 
-## O que tem dentro
+## 6. Contas e Cenários de Teste
 
-```text
-suape-brand/
-├── README.md              Este arquivo
-├── INSTRUCOES.md          Especificação técnica — para agentes de IA e devs
-├── GUIA-DE-MARCA.md       Regras de aplicação da identidade visual
-│
-├── fontes-originais/      Pranchetas oficiais — origem de toda a geometria
-│
-├── core/                  Camada compartilhada, sem framework
-│   ├── tokens.css         Cores, tipografia, espaçamento, raios, sombras
-│   ├── fontes.css         @font-face da Matt
-│   ├── base.css           Reset + tipografia nos elementos nativos
-│   ├── componentes.css    Botão, cartão, campo, etiqueta, cabeçalho, rodapé
-│   ├── splash.css         Tela de abertura e palco da animação
-│   ├── logo-data.js       Geometria vetorial da marca (gerado)
-│   ├── animacao.js        Motor da animação — GSAP, sem framework
-│   └── som.js             Síntese de impacto via Web Audio API
-│
-├── react/                 Componentes React (invólucros sobre core/)
-│   ├── index.ts           Ponto de entrada — importe daqui
-│   ├── SuapeLogo.tsx      Logo estática
-│   ├── MarcaAnimada.tsx   Montagem animada da marca
-│   ├── SuapeSplash.tsx    Tela de abertura + EnvolverComSplash
-│   ├── ui.tsx             Botão, cartão, campos, etiqueta
-│   └── layout.tsx         Cabeçalho e rodapé institucionais
-│
-├── vanilla/               Para projetos sem framework
-│   ├── suape-splash.js    Splash drop-in, uma função
-│   └── exemplo.html       Demonstração de tudo — abra no navegador
-│
-├── assets/
-│   ├── logos/             SVGs da marca + as 20 peças individuais
-│   ├── fontes/            Família Matt (licenciada por SUAPE)
-│   └── manual/            Onde obter o manual oficial (PDF não versionado)
-│
-└── scripts/               Geração de assets e testes
+Como este repositório contém apenas componentes estáticos e rotinas de animação, **ele não possui banco de dados, chaves de API nem contas de autenticação**.
+
+### Cenários de Validação Visual Local
+
+1. **Teste de Abertura em Tela Cheia**:
+   Abra `vanilla/exemplo.html` e clique no botão *"Ver splash em tela cheia"*. O ciclo deve durar aproximadamente 2,9 segundos e liberar o fundo sem travar o ponteiro do mouse.
+2. **Teste de Movimento Reduzido**:
+   Ative a opção de redução de movimento no seu sistema operacional (ou no Chrome DevTools: `Rendering > Emulate CSS media feature prefers-reduced-motion: reduce`). A tela de abertura deve apresentar a marca montada instantaneamente, sem quedas ou tremores.
+3. **Teste de Persistência de Sessão**:
+   Recarregue a página com a opção `umaVezPorSessao: true`. A splash screen não deve ser disparada pela segunda vez dentro da mesma aba.
+
+---
+
+## 7. Fluxo de Publicação e Integração Contínua
+
+As alterações de design e novos componentes seguem fluxo padronizado de integração e distribuição:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Dev as Desenvolvedor(a)
+    participant Repo as suape-brand (GitHub)
+    participant CI as Pipeline de Testes (CI)
+    participant App as Projetos Consumidores (SADEPE, Drive, Inova)
+
+    Dev->>Repo: Envia pull request com melhorias em core/ ou react/
+    Repo->>CI: Dispara rotina de testes (npm run testar)
+    CI->>CI: Valida animações, JSDOM e renderização estática
+    CI-->>Repo: Status de aprovação dos testes
+    Repo->>Repo: Merge na branch main com tag de versão
+    App->>Repo: Executa git pull / submodule update no CI/CD próprio
+    App->>App: Compila aplicação cliente com a versão atualizada da marca
 ```
 
 ---
 
-## Formatos e estilos
+## 8. Tabela de Ambientes e Demonstração
 
-A marca tem **dois formatos** e a animação **dois estilos** — combináveis:
-
-| | `caindo` | `convergencia` |
+| Ambiente | Localização / URL | Finalidade |
 | :--- | :--- | :--- |
-| **`horizontal`** | Padrão institucional | Abertura mais sóbria |
-| **`quadrado`** (CIN) | Telas estreitas, mobile | Telas estreitas, sóbria |
-
-```tsx
-<SuapeSplash formato="quadrado" estilo="convergencia" />
-```
+| **Demonstração Vanilla Local** | `vanilla/exemplo.html` | Exibição visual dos tokens, componentes CSS, alternância de tema e paleta |
+| **Referência de Implementação React** | `react/exemplo.tsx` | Demonstração de uso de formulários, validação, layout e `EnvolverComSplash` |
+| **Homologação SADEPE** | Ambiente interno da autoridade portuária | Validação da splash screen em fluxo real com React 19 e Next.js |
+| **Ambiente de Testes Suape Drive** | Ambiente de desenvolvimento do time de arquivos | Validação de componentes de UI (`SuapeCartao`, `SuapeEntrada`, `SuapeBotao`) |
 
 ---
 
-## Componentes
+## 9. Índice de Documentação
 
-```tsx
-import {
-  SuapeLogo, SuapeSplash, MarcaAnimada, EnvolverComSplash,
-  SuapeBotao, SuapeCartao, SuapeEntrada, SuapeEtiqueta,
-  SuapeCabecalho, SuapeRodape,
-} from './suape-brand/react';
-```
+Para aprofundar nas especificações técnicas do repositório, consulte os documentos satélites em `docs/`:
 
-Todos aceitam `className` e repassam os atributos nativos — dá para estender sem
-bifurcar. A aparência mora inteira em `core/componentes.css`, então projetos em
-HTML e PHP usam as mesmas classes e saem idênticos.
+- [`docs/architecture.md`](docs/architecture.md): Diagrama C4 Component, separação de bundles e decisões arquiteturais registradas (ADRs).
+- [`docs/variables.md`](docs/variables.md): Tabela de tokens CSS, classes utilitárias e regras de fontes.
+- [`docs/flows.md`](docs/flows.md): Ciclo de vida da animação, linha do tempo física e síntese de áudio.
+- [`docs/tests.md`](docs/tests.md): Manual dos scripts de validação automatizada em `scripts/`.
+- [`docs/audit-gap-matrix.md`](docs/audit-gap-matrix.md): Matriz forense de lacunas, compatibilidade técnica e histórico de auditoria.
 
-Veja `vanilla/exemplo.html` no navegador para uma amostra de tudo.
+Documentos de negócio e identidade visual:
+- [`GUIA-DE-MARCA.md`](GUIA-DE-MARCA.md): Diretrizes de uso de logotipo, contraste visual e proibições de design.
+- [`INSTRUCOES.md`](INSTRUCOES.md): Manual prático de integração para desenvolvedores e agentes de IA.
 
 ---
 
-## Acessibilidade
+## 10. Débitos Técnicos e Pendências Conhecidas
 
-Já tratado no kit:
+A matriz completa de auditoria está detalhada em [`docs/audit-gap-matrix.md`](docs/audit-gap-matrix.md). Abaixo estão os principais pontos de atenção:
 
-- **Movimento reduzido** — quem tem `prefers-reduced-motion: reduce` vê a marca
-  montada, sem a queda. Uma logo despencando é exatamente o tipo de movimento
-  que causa desconforto vestibular.
-- **Contraste** — o amarelo institucional só aparece com texto escuro; branco
-  sobre `#FAB400` não passa em AA.
-- **Formulários** — rótulo, ajuda e erro amarrados por `aria-describedby`, com
-  ids gerados por `useId` (não colidem entre instâncias).
-- **Som** — desligado por padrão. Navegadores bloqueiam áudio antes de qualquer
-  interação; ativar sem gesto do usuário só gera aviso no console.
-
----
-
-## Regenerar os assets
-
-Os comandos abaixo rodam **dentro deste repositório**, não no projeto que o
-consome.
-
-Os SVGs, o `logo-data.js` e as peças individuais são todos gerados a partir de
-`fontes-originais/`, para que nenhuma cópia manual introduza erro nos vetores:
-
-```bash
-python scripts/gerar-assets.py
-```
-
-O script falha alto se uma peça esperada não for encontrada na prancheta — o
-que é melhor que gerar uma marca silenciosamente errada. Se você trocar um
-arquivo de `fontes-originais/`, rode isso e commite o resultado.
-
-## Testes
-
-```bash
-npm install                       # gsap, jsdom, react, esbuild
-
-node scripts/testar-animacao.mjs  # 4 combinações formato × estilo
-node scripts/testar-vanilla.mjs   # splash drop-in no DOM
-
-npx esbuild scripts/testar-componentes.tsx --bundle --platform=node \
-  --format=cjs --jsx=automatic --loader:.css=empty --outfile=.teste.cjs \
-  && node .teste.cjs              # render e acessibilidade dos componentes
-```
-
----
-
-## Tipografia
-
-A família **Matt** é licenciada por SUAPE e pode ser usada nos sistemas da
-instituição, inclusive como webfont. Os nomes de arquivo trazem o sufixo
-"Trial" herdado do pacote original recebido — ver
-[`assets/fontes/LEIAME.md`](assets/fontes/LEIAME.md).
-
-Pesos disponíveis: 300, 400 e 700. Não existem 500 e 600.
+1. **Alerta de atributo `inert=""` no React 19 (reportado pelo SADEPE)**:
+   Em `react/SuapeSplash.tsx`, o atributo `inert` é repassado como string vazia (`inert: ''`) para manter compatibilidade com React 18. O SADEPE opera em React 19, que tipa `inert` estritamente como booleano (`boolean`). Isso gera um aviso no console durante a montagem da splash screen: *"Warning: Received the string '' for the boolean attribute 'inert'"*. O funcionamento não é interrompido, mas a refatoração está mapeada como débito técnico de severidade média.
+2. **GSAP como dependência externa**:
+   O GSAP não é embutido no kit para evitar duplicação em bundles finais. O projeto consumidor precisa declarar `gsap` explicitamente no seu `package.json`.
+3. **Resolução de fontes em App Router (Next.js)**:
+   Os caminhos relativos em `core/fontes.css` podem exigir cópia dos arquivos `.otf` e `.ttf` para o diretório `public/fonts` em sistemas com configurações rígidas de carregamento de assets estáticos.
