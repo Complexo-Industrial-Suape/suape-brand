@@ -2,9 +2,7 @@
 
 Regras práticas para aplicar a identidade visual nos sistemas da Coordenadoria.
 Este documento extrai do manual institucional o que afeta decisões de código.
-O PDF completo não é versionado aqui — veja
-[`assets/manual/LEIAME.md`](assets/manual/LEIAME.md) para o porquê e onde
-encontrá-lo.
+O PDF completo está disponível para consulta pública no Google Drive: [Acessar Manual de Identidade Visual de Suape (PDF)](https://drive.google.com/file/d/154VjAL91h3ZSnVLfwki4QChXGyZjBlGW/view?usp=sharing). Veja também [`assets/manual/LEIAME.md`](assets/manual/LEIAME.md).
 
 ---
 

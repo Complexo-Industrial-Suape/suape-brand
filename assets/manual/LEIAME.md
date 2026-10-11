@@ -23,7 +23,7 @@ O arquivo está com a Coordenadoria de Inovação. Quando houver um endereço
 estável — Drive institucional, SharePoint, intranet — registre-o aqui:
 
 ```
-Local do manual: (preencher)
+Local do manual: https://drive.google.com/file/d/154VjAL91h3ZSnVLfwki4QChXGyZjBlGW/view?usp=sharing
 ```
 
 ## Se precisar versioná-lo mesmo assim
