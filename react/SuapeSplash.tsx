@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, version as reactVersion } from 'react';
 
 import { MarcaAnimada } from './MarcaAnimada';
 import type { EnvolverComSplashProps, SplashProps } from './tipos';
@@ -12,10 +12,10 @@ const CLASSE_TEMA: Record<string, string> = {
   transparente: 'suape-splash--transparente',
 };
 
-/* Atributo `inert` como string, não booleano: o React 19 tipa `inert` como
-   boolean, mas o 18 não o conhece e o repassaria como atributo desconhecido.
-   Passar por spread não tipado atende às duas versões sem aviso no console. */
-const INERTE = { inert: '' } as Record<string, unknown>;
+/* React 19 tipa `inert` como boolean e emite aviso ao receber string vazia;
+   React 18 não conhece `inert` como booleano e exige string vazia no atributo. */
+const IS_REACT_19 = Number.parseInt(reactVersion.split('.')[0] ?? '18', 10) >= 19;
+const INERTE: Record<string, unknown> = { inert: IS_REACT_19 ? true : '' };
 
 /**
  * Tela de abertura institucional.
