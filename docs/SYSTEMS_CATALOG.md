@@ -12,16 +12,14 @@ Atualizado em 2026-10-30. Gerado pela skill scan-systems.
 flowchart LR
   BRAND["suape-brand
 (@suape/marca)"]
-  SD["suape-drive
-(SPA React)"]
-  APPS["Demais sistemas web de Suape"]
+  APPS["Sistemas Web e Portais Suape
+(Equipes Internas e Terceirizadas)"]
 
-  BRAND -->|"Tokens CSS, fontes Matt e componentes React"| SD
-  BRAND -->|"Clone local ignorado no git"| APPS
+  BRAND -->|"Cópia estática de tokens, fontes Matt, SVGs e componentes"| APPS
 ```
 
 ## Segurança consolidada
 
 | Repositório | Segredos | Dependências | SQL injection | Headers |
 |---|---|---|---|---|
-| suape-brand | ok (nenhum segredo no git) | não verificado (sem `package-lock.json`; `peerDependencies`: `gsap`, `react`, `react-dom`) | não se aplica | não se aplica (biblioteca de componentes front-end) |
+| suape-brand | ok (nenhum segredo no código ou histórico git) | ok (0 vulnerabilidades em `npm audit`) | não se aplica | não se aplica (biblioteca de componentes front-end) |

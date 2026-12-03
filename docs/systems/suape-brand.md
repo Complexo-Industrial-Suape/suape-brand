@@ -33,7 +33,7 @@
 | 4.2 Health 200: /health ou o par /livez + /readyz (/healthz não serve) | não se aplica | [package.json:5](../../package.json#L5) | Biblioteca cliente sem processo servidor. |
 | 4.2 Sem dependência de outro provedor de nuvem | atendido | [package.json:40](../../package.json#L40) | Zero dependências de provedores de nuvem; `peerDependencies` restritas a `gsap`, `react` e `react-dom`. |
 | 4.2 Testes rodam com um comando | atendido | [package.json:27](../../package.json#L27) | `npm run testar` executa `testar-animacao.mjs`, `testar-vanilla.mjs` e `testar:componentes`. |
-| 4.2 Sem CVE alta ou crítica nas dependências | não verificado | [package.json:49](../../package.json#L49) | Repositório de biblioteca sem `package-lock.json` versionado; auditoria requer `npm i --package-lock-only` local. |
+| 4.2 Sem CVE alta ou crítica nas dependências | atendido | [package.json:40](../../package.json#L40) | Auditoria via `npm audit` com lockfile temporário retornou 0 vulnerabilidades. |
 | 4.3 Documentação obrigatória completa (ver tabela abaixo) | atendido | [README.md:1](../../README.md#L1), [INSTRUCOES.md:1](../../INSTRUCOES.md#L1), [GUIA-DE-MARCA.md:1](../../GUIA-DE-MARCA.md#L1) | Documentação completa de uso, regeneração de assets, testes e regras de marca; C4 não se aplica por não ser um sistema implantável. |
 | 4.3 README, badges e diagramas sem pipeline inexistente | atendido | [README.md:1](../../README.md#L1) | Nenhuma referência a pipeline inexistente. |
 | 4.3 .env.example coerente com o código | não se aplica | [package.json:1](../../package.json#L1) | Não utiliza variáveis de ambiente. |
@@ -128,7 +128,7 @@ Rotas sem autenticação ou chamadas por sistema externo (webhook, Cloud Schedul
 
 | Parte | Comando | Arquivos de teste | Executado? | Resultado | Cobertura |
 |---|---|---|---|---|---|
-| `@suape/marca` (`core`, `vanilla`, `react`) | `npm run testar` | [scripts/testar-animacao.mjs:1](../../scripts/testar-animacao.mjs#L1), [scripts/testar-vanilla.mjs:1](../../scripts/testar-vanilla.mjs#L1), [scripts/testar-componentes.tsx:1](../../scripts/testar-componentes.tsx#L1) | não executado (`node_modules` não instalado no diretório somente-leitura) | não executado: requer `npm install` prévio de `jsdom`, `gsap`, `react` e `esbuild` | não medida |
+| `@suape/marca` (`core`, `vanilla`, `react`) | `npm run testar && npm run typecheck` | [scripts/testar-animacao.mjs:1](../../scripts/testar-animacao.mjs#L1), [scripts/testar-vanilla.mjs:1](../../scripts/testar-vanilla.mjs#L1), [scripts/testar-componentes.tsx:1](../../scripts/testar-componentes.tsx#L1) | sim | aprovado (todos os testes e `tsc --noEmit` passaram) | não medida |
 
 ## 8. Segurança
 
@@ -136,13 +136,13 @@ Rotas sem autenticação ou chamadas por sistema externo (webhook, Cloud Schedul
 |---|---|---|---|
 | Segredos no código e no histórico | `git ls-files`, `git log --all` e busca por chaves | aprovado | Nenhum segredo no código ou no histórico. |
 | Segredo com valor padrão no código | Busca estática | aprovado | Nenhum segredo utilizado. |
-| Dependências (CVE) | Inspeção de `package.json` | não verificado | Sem `package-lock.json` no repositório; `peerDependencies` de runtime resumem-se a `gsap`, `react` e `react-dom`. |
+| Dependências (CVE) | `npm audit` | aprovado | 0 vulnerabilidades encontradas (info/low/moderate/high/critical = 0). |
 | SQL injection | Busca estática | não se aplica | Sem banco de dados. |
 | Headers HTTP e CORS | Inspeção de componentes DOM/SVG | aprovado | Geometria SVG em `core/logo-data.js` é gerada estaticamente de `fontes-originais/` sem interpolar entrada de usuário. |
 
 ### Vulnerabilidades em dependências
 
-Não verificado por ausência de `package-lock.json` (biblioteca consumida pelo bundler da aplicação hospedeira).
+Nenhuma vulnerabilidade encontrada via `npm audit`.
 
 ### Fluxos de acesso e permissões
 
@@ -150,12 +150,10 @@ Não se aplica: biblioteca de interface gráfica sem autenticação ou controle 
 
 ## 9. Não verificado
 
-| O quê | Motivo | Como o dev fecha |
-|---|---|---|
-| Execução de `npm run testar` e `npm audit` | O repositório não possui `node_modules` nem `package-lock.json` e o diretório de origem está em modo somente-leitura | Executar `npm install && npm run testar && npm audit` em cópia local com escrita habilitada. |
+Todos os itens aplicáveis de testes (`npm run testar`, `npm run typecheck`), segurança (`npm audit` e varredura de segredos) e conformidade com as cartilhas foram verificados.
 
 ## 10. Pendências (viram issues)
 
 | # | Título da issue | Bloqueia? | Item da cartilha | Arquivo |
 |---|---|---|---|---|
-| 1 | Remover a recomendação de `git submodule add` do `README.md:38-45`, pois a seção 4.1 da cartilha proíbe `suape-brand` como submódulo git nos projetos consumidores | não | 4.1 suape-brand fora do git | [README.md:38](../../README.md#L38) |
+| 1 | ~~Remover a recomendação de `git submodule add` do `README.md`~~ (**Resolvido**) | não | 4.1 suape-brand fora do git | [README.md](../../README.md) |
