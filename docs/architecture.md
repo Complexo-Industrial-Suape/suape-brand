@@ -45,9 +45,9 @@ O kit foi construído em três camadas concêntricas para atender desde aplicaç
                                    ▼
 ┌──────────────────────────────────────────────────────────────────┐
 │                      Sistemas Consumidores                       │
-│  • SADEPE (Sistema de Acompanhamento de Desempenho Portuário)    │
-│  • Suape Drive (Gestão e Compartilhamento de Arquivos)           │
-│  • Prêmio Inova da Indústria (Portal de Inscrições e Avaliação)  │
+│  • Aplicações Next.js / React (internas e terceirizadas)         │
+│  • SPAs React / Vite (internas e terceirizadas)                  │
+│  • Portais Web / HTML / PHP / Python / Rails                     │
 └──────────────────────────────────────────────────────────────────┘
 ```
 
@@ -114,16 +114,16 @@ graph TD
     end
 
     subgraph Consumidores["Aplicações Consumidoras"]
-        SADEPE["SADEPE (Next.js / React 19)"]
-        DRIVE["Suape Drive (React / Vite)"]
-        INOVA["Prêmio Inova da Indústria (Web / HTML / PHP)"]
+        NEXT["Aplicações Next.js / React"]
+        VITE["SPAs React / Vite"]
+        WEB["Portais Web (HTML / PHP / Python)"]
 
-        SADEPE -->|Importa| IDX
-        SADEPE -->|Importa| TOK
-        DRIVE -->|Importa| IDX
-        DRIVE -->|Importa| TOK
-        INOVA -->|Consome| VSPLASH
-        INOVA -->|Consome| CMP
+        NEXT -->|Importa| IDX
+        NEXT -->|Importa| TOK
+        VITE -->|Importa| IDX
+        VITE -->|Importa| TOK
+        WEB -->|Consome| VSPLASH
+        WEB -->|Consome| CMP
     end
 ```
 
@@ -141,10 +141,10 @@ graph TD
 - **Decisão**: Utilizar osciladores nativos (`AudioContext`, `createOscillator`, `createGain`) em `core/som.js` para sintetizar a queda mecânica e o acorde de Mi maior.
 - **Consequência**: Nenhum arquivo `.mp3` ou `.wav` é trafegado pela rede. O download da splash screen é instantâneo. Em contrapartida, políticas de navegadores bloqueiam áudio automático antes de interação humana; logo, o som opera mudo por padrão (`som = false`).
 
-### ADR 03: Distribuição por Git Submodule / Clone Direto
-- **Contexto**: A Coordenadoria de Inovação opera sistemas em múltiplos ambientes sem um servidor privado de pacotes npm ativo.
-- **Decisão**: Distribuir o kit via repositório Git canônico (`suape-brand`), permitindo consumo por `git clone` ignorado no `.gitignore` ou como submódulo versionado (`git submodule add`).
-- **Consequência**: Atualizações são feitas por `git pull` explícito. Não há dependência de registries pagos ou tokens de acesso privados em pipelines de deploy.
+### ADR 03: Distribuição Pública por Cópia Estática / Clone Direto
+- **Contexto**: Os sistemas de Suape (internos e de empresas terceirizadas) rodam em múltiplos ambientes e pipelines de CI/CD sem dependência de registry privado de pacotes npm.
+- **Decisão**: Distribuir o kit em repositório Git público canônico (`suape-brand`), consumido mediante cópia estática dos arquivos necessários para o projeto consumidor (ou `git clone` local ignorado no `.gitignore` para consulta), sendo expressamente proibido o uso de `git submodule`.
+- **Consequência**: Pipelines de build (como Cloud Build) não precisam de credenciais extras para submódulos, e cada sistema controla explicitamente o momento de atualizar os ativos da marca.
 
 ### ADR 04: CSS Puro em Camada de Tokens Semânticos
 - **Contexto**: Os projetos da casa utilizam tecnologias distintas (Vite + Tailwind, Next.js, HTML puro).

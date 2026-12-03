@@ -1,7 +1,8 @@
 node_modules/
 package-lock.json
 
-# Saída dos testes
+# Saída de build e testes
+dist/
 .teste.cjs
 *.tsbuildinfo
 
