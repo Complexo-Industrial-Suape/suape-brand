@@ -1,0 +1,29 @@
+Licença Institucional — Kit de Marca SUAPE (@suape/marca)
+
+Copyright (c) Suape — Complexo Industrial Portuário Governador Eraldo Gueiros
+Coordenadoria de Inovação (CIN) e Coordenadoria de Tecnologia da Informação e Comunicação (CTIC)
+
+1. Código-fonte e Componentes (core/, react/, vanilla/, scripts/)
+Fica autorizado o uso, a cópia estática e a integração técnica do código-fonte,
+das folhas de estilo (CSS) e dos componentes de interface deste repositório por
+equipes internas, empresas terceirizadas e parceiros tecnológicos exclusivamente
+para o desenvolvimento e a manutenção de sistemas, portais e aplicações
+destinados ao Complexo Industrial Portuário de Suape.
+
+2. Ativos de Marca e Tipografia (assets/logos/, fontes-originais/, assets/fontes/)
+Os logotipos, o isotipo, os arquivos vetoriais derivados e a família tipográfica
+Matt são de propriedade intelectual e uso institucional exclusivo de Suape.
+Sua reprodução e incorporação como webfont são autorizadas apenas nos sistemas
+oficiais ou contratados por Suape, respeitando integralmente as regras de
+aplicação definidas em GUIA-DE-MARCA.md.
+
+É expressamente vedado:
+- Utilizar a marca Suape ou a fonte Matt em projetos sem vínculo oficial ou
+  contratual com o Complexo Industrial Portuário de Suape;
+- Alterar proporções, cores institucionais, geometria vetorial ou animações
+  homologadas da assinatura da marca.
+
+3. Isenção de Garantia
+O software é fornecido "como está", sem garantias expressas ou implícitas,
+observadas as obrigações contratuais específicas de cada projeto firmado com
+a instituição.
