@@ -57,7 +57,9 @@ import './suape-brand/core/fontes.css';
 import './suape-brand/core/base.css';   // opcional: pule se já tem reset
 ```
 
-### 3. Tela de abertura
+### 3. Tela de abertura *(exclusiva para sistemas internos desenvolvidos por Suape)*
+
+> **Empresas terceirizadas:** não incluam a tela de abertura nos sistemas entregues a Suape (e não é necessário instalar `gsap`). Importem apenas os tokens CSS, `SuapeLogo`, `SuapeCabecalho`, `SuapeRodape` e os componentes de `ui.tsx`.
 
 ```tsx
 import { EnvolverComSplash } from './suape-brand/react';

@@ -10,7 +10,7 @@ O `suape-brand` centraliza a fonte canônica da marca SUAPE para evitar distorç
 
 - **Geometria vetorial oficial** (`assets/logos/` e `core/logo-data.js`), extraída diretamente das pranchetas da marca.
 - **Tokens de design em CSS puro** (`core/tokens.css`, `core/fontes.css`), com paleta institucional, espaçamentos, raios e tipografia **Matt**.
-- **Splash screen oficial** (`SuapeSplash` / `suape-splash.js`), com animação calibrada (~2,9s), suporte a `prefers-reduced-motion` e controle por sessão (`sessionStorage`).
+- **Splash screen oficial** (`SuapeSplash` / `suape-splash.js`), exclusiva para sistemas internos desenvolvidos por Suape (CTIC / CIN), com animação calibrada (~2,9s), suporte a `prefers-reduced-motion` e controle por sessão (`sessionStorage`).
 - **Componentes de interface** para React 18/19 (`react/`) e CSS/JS puro (`core/`, `vanilla/`).
 
 ---
@@ -50,15 +50,29 @@ flowchart TD
 Instale o pacote `.tgz` pré-compilado publicado em [Releases](https://github.com/Complexo-Industrial-Suape/suape-brand/releases) (substitua `v1.0.0` e `1.0.0` pela versão desejada):
 
 ```bash
+# Para empresas terceirizadas (sem splash screen e sem gsap)
+npm install https://github.com/Complexo-Industrial-Suape/suape-brand/releases/download/v1.0.0/suape-marca-1.0.0.tgz
+
+# Para sistemas internos desenvolvidos por Suape (com splash screen animada)
 npm install https://github.com/Complexo-Industrial-Suape/suape-brand/releases/download/v1.0.0/suape-marca-1.0.0.tgz gsap
 ```
 
-Importe os estilos base uma única vez na raiz (`main.tsx` ou `layout.tsx`) e envolva a aplicação com `EnvolverComSplash`:
+Importe os estilos base uma única vez na raiz (`main.tsx` ou `layout.tsx`).
+
+**Uso por empresas terceirizadas** (logos, layout e tokens — sem splash screen):
 
 ```tsx
 import '@suape/marca/css/tokens';
 import '@suape/marca/css/fontes';
 import '@suape/marca/css/base'; // opcional se já houver reset
+import { SuapeLogo } from '@suape/marca/logo';
+import { SuapeCabecalho, SuapeRodape } from '@suape/marca/layout';
+import { SuapeBotao, SuapeCartao } from '@suape/marca/ui';
+```
+
+**Uso em sistemas internos de Suape** (com splash screen):
+
+```tsx
 import { EnvolverComSplash } from '@suape/marca';
 
 export function App() {
@@ -104,7 +118,7 @@ Se preferir não usar gerenciador de pacotes:
 
 Todo sistema entregue a Suape passa por conferência técnica. Antes de publicar, valide estes pontos (detalhes completos em [`GUIA-DE-MARCA.md`](GUIA-DE-MARCA.md)):
 
-1. **Splash screen obrigatória:** exiba `<EnvolverComSplash umaVezPorSessao />` sobre fundo branco puro (`#FFFFFF`), com a legenda `SUAPE / COORDENADORIA DE INOVAÇÃO`, disparando apenas uma vez por sessão (`sessionStorage`), nunca a cada mudança de rota.
+1. **Splash screen (somente sistemas internos Suape):** sistemas desenvolvidos por terceirizadas **não** devem exibir splash screen. Nos sistemas internos da CTIC/CIN, exiba `<EnvolverComSplash umaVezPorSessao />` sobre `#FFFFFF`, uma única vez por sessão (`sessionStorage`).
 2. **Fundo claro vs. fundo azul/escuro:** sobre fundo claro use a logo colorida; sobre `--suape-azul` (`#3257A4`) ou fundos escuros use obrigatoriamente a variante monocromática branca (`monocromatica={true}`).
 3. **Contraste do amarelo (`#FAB400`):** nunca aplique texto branco sobre `#FAB400` (contraste `1.9:1`, reprovado em WCAG). Use texto escuro (`#1f1400` ou `#000000`) e restrinja o amarelo a acentos pontuais.
 4. **Tipografia Matt:** utilize exclusivamente os pesos **400 (Regular)** e **700 (Bold)**. Nunca declare `font-weight: 500` ou `600`, pois a família não possui esses pesos e o navegador sintetiza glifos distorcidos.

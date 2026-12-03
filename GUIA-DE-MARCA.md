@@ -126,6 +126,8 @@ nunca para frases.
 
 ## 4. Tela de abertura
 
+> **Escopo de uso:** a tela de abertura animada (*splash screen*) é voltada **exclusivamente para sistemas internos desenvolvidos por Suape** (CTIC / CIN). **Sistemas desenvolvidos por empresas terceirizadas não devem incluir a splash screen.**
+
 ### Regras fixas
 
 1. **Fundo branco.** A abertura oficial é sempre `#FFFFFF`. As variantes
@@ -203,8 +205,7 @@ telas feitas por pessoas diferentes.
 - [ ] Logo respeita área de respiro e tamanho mínimo
 - [ ] Logo monocromática branca sobre fundo azul ou escuro
 - [ ] Nenhum texto branco sobre amarelo
-- [ ] Splash com fundo branco e legenda no texto exato
-- [ ] Splash exibida uma vez por sessão
+- [ ] **(Apenas sistemas internos Suape)** Splash com fundo branco e legenda no texto exato, exibida uma vez por sessão (terceirizadas não devem incluir splash)
 - [ ] Testado com `prefers-reduced-motion` ligado
 - [ ] Testado com teclado (foco visível em todos os controles)
 - [ ] Licenciamento da fonte resolvido, se for publicação externa
